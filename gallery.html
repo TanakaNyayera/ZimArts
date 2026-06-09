@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Media Gallery — ZimArts Cultural Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark" aria-hidden="true"><span>Z</span></div>
+      <span class="nav-logo-text">ZimArts</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="artists.html">Artists</a></li>
+      <li><a href="workshops.html">Workshops</a></li>
+      <li><a href="gallery.html" class="active" aria-current="page">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ============ PAGE HERO ============ -->
+    <header class="page-hero">
+      <div class="page-hero-content container">
+        <span class="section-tag"><i class="fas fa-images"></i> Visual Archive</span>
+        <h1>Media Gallery</h1>
+        <p>Browse photographs from ZimArts exhibitions, live events and studio sessions. Click any image to open the full-screen viewer.</p>
+      </div>
+    </header>
+
+    <!-- ============ GALLERY ============ -->
+    <section class="section" aria-label="Photo gallery">
+      <div class="container">
+
+        <!-- Tab Filters -->
+        <div class="gallery-tabs" role="tablist" aria-label="Gallery categories">
+          <button class="gallery-tab-btn active" data-category="All" role="tab" aria-selected="true">
+            <i class="fas fa-th" aria-hidden="true"></i> All
+          </button>
+          <button class="gallery-tab-btn" data-category="Exhibitions" role="tab" aria-selected="false">
+            <i class="fas fa-image" aria-hidden="true"></i> Exhibitions
+          </button>
+          <button class="gallery-tab-btn" data-category="Events" role="tab" aria-selected="false">
+            <i class="fas fa-calendar-star" aria-hidden="true"></i> Events
+          </button>
+          <button class="gallery-tab-btn" data-category="Studio" role="tab" aria-selected="false">
+            <i class="fas fa-camera" aria-hidden="true"></i> Studio
+          </button>
+        </div>
+
+        <!-- Gallery Grid (rendered by gallery.js) -->
+        <div class="gallery-grid" id="galleryGrid" role="list" aria-label="Photo gallery"></div>
+
+        <!-- ============ VIDEO SECTION ============ -->
+        <div class="video-section reveal">
+          <div class="section-header">
+            <span class="section-tag">Featured Video</span>
+            <h2>ZimArts in Motion</h2>
+            <p>Watch a short documentary capturing the spirit of ZimArts Cultural Hub.</p>
+          </div>
+
+          <div class="video-wrapper">
+            <video 
+              id="galleryVideo"
+
+              preload="metadata"
+              aria-label="ZimArts documentary short film">
+              <source src="Gallery/ZimArts.mp4" type="video/mp4">
+              <p>Your browser does not support HTML5 video. <a href="Gallery/ZimArts.mp4">Download the video</a>.</p>
+
+            </video>
+
+
+            <!-- Custom JavaScript-controlled video controls -->
+            <div class="video-controls" role="toolbar" aria-label="Video controls">
+              <button class="video-btn" id="videoPlay" aria-label="Play video">
+                <i class="fas fa-play" aria-hidden="true"></i>
+              </button>
+              <button class="video-btn" id="videoMute" aria-label="Mute video">
+                <i class="fas fa-volume-up" aria-hidden="true"></i>
+              </button>
+              <span class="video-time" id="videoTime" aria-live="polite">0:00 / 0:00</span>
+              <span class="gallery-count">
+                <i class="fas fa-info-circle" aria-hidden="true"></i> Custom JS controls
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <!-- ============ AUDIO SECTION ============ -->
+        <div class="audio-section reveal" aria-label="Audio preview">
+          <h3><i class="fas fa-headphones sound-icon" aria-hidden="true"></i> Sound of ZimArts</h3>
+          <p>An audio recording from the ZimArts archive.</p>
+
+
+
+          <audio 
+            class="custom-audio" 
+            controls 
+            preload="none"
+            aria-label="ZimArts ambient soundscape audio preview">
+            <source src="Gallery/Audio.mp3" type="audio/mpeg">
+
+            Your browser does not support the audio element.
+          </audio>
+
+          <p class="sound-description">
+            <i class="fas fa-music" aria-hidden="true"></i> Archive recording from ZimArts events.
+          </p>
+
+
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ LIGHTBOX ============ -->
+  <div class="lightbox-overlay" id="lightboxOverlay" role="dialog" aria-modal="true" aria-label="Image viewer">
+    <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close image viewer">
+      <i class="fas fa-times" aria-hidden="true"></i>
+    </button>
+    <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous image">
+      <i class="fas fa-chevron-left" aria-hidden="true"></i>
+    </button>
+    <img id="lightboxImg" src="" alt="" class="lightbox-img">
+    <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next image">
+      <i class="fas fa-chevron-right" aria-hidden="true"></i>
+    </button>
+    <p class="lightbox-caption" id="lightboxCaption"></p>
+    <div class="lightbox-counter" id="lightboxCounter" aria-live="polite"></div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>ZimArts<br>Cultural Hub</h3>
+          <p>A non-profit arts organisation based in Harare, Zimbabwe. Celebrating creativity since 2012.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="events.html">Events</a>
+          <a href="artists.html">Artists</a>
+          <a href="workshops.html">Workshops</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Organisation</h4>
+          <a href="about.html">About Us</a>
+          <a href="about.html#team">Our Team</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@zimarts.org"><i class="fas fa-envelope"></i> hello@zimarts.org</a>
+          <a href="tel:+2634220000"><i class="fas fa-phone"></i> +263 4 220 000</a>
+          <a href="#"><i class="fas fa-map-marker-alt"></i> 12 Josiah Tongogara Ave, Harare</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ZimArts Cultural Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/gallery.js"></script>
+</body>
+</html>

@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ZimArts Cultural Hub — Home</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark" aria-hidden="true"><span>Z</span></div>
+      <span class="nav-logo-text">ZimArts</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active" aria-current="page">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="artists.html">Artists</a></li>
+      <li><a href="workshops.html">Workshops</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero" aria-label="Hero banner">
+      <div class="hero-bg" aria-hidden="true"></div>
+      <div class="hero-overlay" aria-hidden="true"></div>
+      <div class="hero-content">
+        <span class="hero-tag"><i class="fas fa-star"></i> Harare's Creative Home</span>
+        <h1>Where Zimbabwe's <em>Art</em> Comes Alive</h1>
+        <p class="hero-desc">ZimArts Cultural Hub is a non-profit arts organisation connecting emerging artists, communities and the world — through exhibitions, live music, film, workshops and digital residencies.</p>
+        <div class="hero-actions">
+          <a href="events.html" class="btn btn-primary"><i class="fas fa-calendar-alt"></i> Explore Events</a>
+          <a href="about.html" class="btn btn-outline">Learn About Us</a>
+        </div>
+      </div>
+      <div class="hero-scroll" aria-hidden="true">
+        <span>Scroll</span>
+        <div class="scroll-arrow"></div>
+      </div>
+    </section>
+
+    <!-- ============ STATS ============ -->
+    <section class="section section-dark" aria-label="Organisation statistics">
+      <div class="container">
+        <div class="stats-grid">
+          <div>
+            <div class="stat-number" data-target="80" data-suffix="+">0</div>
+            <div class="stat-label">Events Per Year</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="200" data-suffix="+">0</div>
+            <div class="stat-label">Registered Artists</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="12" data-suffix="">0</div>
+            <div class="stat-label">Years of Impact</div>
+          </div>
+          <div>
+            <div class="stat-number" data-target="5000" data-suffix="+">0</div>
+            <div class="stat-label">Community Members</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MISSION ============ -->
+    <section class="section" aria-label="About ZimArts">
+      <div class="container">
+        <div class="mission-section">
+          <div class="mission-text reveal">
+            <span class="section-tag">Our Mission</span>
+            <h2>Amplifying Zimbabwean Creative Voices</h2>
+            <p>Founded in 2012 by a collective of local artists, musicians and filmmakers, ZimArts Cultural Hub has grown from a modest community space into Harare's most vibrant arts organisation.</p>
+            <p>We believe that art is not a luxury — it is the language through which communities understand themselves. Our programmes offer mentorship, exhibition opportunities, grant support and a permanent home for creativity in Zimbabwe.</p>
+            <a href="about.html" class="btn btn-ghost">Read Our Story <i class="fas fa-arrow-right"></i></a>
+          </div>
+          <div class="mission-image reveal">
+<img src="Pics/Artist1.jpg" alt="ZimArts artist" loading="lazy" onerror="this.onerror=null; this.src='Pics/Artist.jpg';" >
+            <div class="mission-image-badge">Est. 2012</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ FEATURED EVENTS ============ -->
+    <section class="featured-events-section" aria-label="Upcoming featured events">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag"><i class="fas fa-fire"></i> Upcoming</span>
+          <h2>Featured Events</h2>
+          <p>Don't miss what's happening at ZimArts next.</p>
+        </div>
+        <!-- Rendered by events.js -->
+        <div class="grid-3" id="featuredEventsGrid" role="list" aria-label="Featured upcoming events"></div>
+        <div class="featured-events-actions">
+          <a href="events.html" class="btn btn-secondary">View All Events <i class="fas fa-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRAMMES ============ -->
+    <section class="section section-warm" aria-label="Our programmes">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-tag">What We Do</span>
+          <h2>Our Programmes</h2>
+          <p>Six disciplines, one community.</p>
+        </div>
+        <div class="programs-grid">
+          <div class="program-card reveal">
+            <div class="program-icon"><i class="fas fa-palette"></i></div>
+            <h3>Visual Art</h3>
+            <p>Exhibitions, open studios and mentorship for painters, sculptors and mixed-media artists.</p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon"><i class="fas fa-music"></i></div>
+            <h3>Music</h3>
+            <p>Live performances, recording support and workshops spanning mbira to jazz and beyond.</p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon"><i class="fas fa-film"></i></div>
+            <h3>Film</h3>
+            <p>Screenings, fellowships and production support for Zimbabwe's next generation of filmmakers.</p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon"><i class="fas fa-book-open"></i></div>
+            <h3>Literature</h3>
+            <p>Writing workshops, readings and a lending library dedicated to African literary voices.</p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon"><i class="fas fa-laptop-code"></i></div>
+            <h3>Digital Arts</h3>
+            <p>Annual residency for digital artists exploring generative code, interactive media and more.</p>
+          </div>
+          <div class="program-card reveal">
+            <div class="program-icon"><i class="fas fa-hands-helping"></i></div>
+            <h3>Community</h3>
+            <p>Youth engagement, school programmes and open community events throughout the year.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ CTA BANNER ============ -->
+    <section class="cta-banner" aria-label="Call to action">
+      <div class="cta-banner-content reveal">
+        <h2>Register for a Workshop Today</h2>
+        <p>Our workshops are open to all skill levels. Many are free. Spaces are limited — register now to secure your spot.</p>
+        <div class="cta-banner-actions">
+          <a href="workshops.html" class="btn btn-outline">Browse Workshops</a>
+          <a href="artists.html" class="btn btn-secondary">Meet Our Artists</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>ZimArts<br>Cultural Hub</h3>
+          <p>A non-profit arts organisation based in Harare, Zimbabwe. Celebrating creativity since 2012.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="events.html">Events</a>
+          <a href="artists.html">Artists</a>
+          <a href="workshops.html">Workshops</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Organisation</h4>
+          <a href="about.html">About Us</a>
+          <a href="about.html#team">Our Team</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@zimarts.org"><i class="fas fa-envelope"></i> hello@zimarts.org</a>
+          <a href="tel:+2634220000"><i class="fas fa-phone"></i> +263 4 220 000</a>
+          <a href="#"><i class="fas fa-map-marker-alt"></i> 12 Josiah Tongogara Ave, Harare</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ZimArts Cultural Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/events.js"></script>
+</body>
+</html>

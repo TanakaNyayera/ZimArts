@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Workshops &amp; Registration — ZimArts Cultural Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark" aria-hidden="true"><span>Z</span></div>
+      <span class="nav-logo-text">ZimArts</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="artists.html">Artists</a></li>
+      <li><a href="workshops.html" class="active" aria-current="page">Workshops</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ============ PAGE HERO ============ -->
+    <header class="page-hero">
+      <div class="page-hero-content container">
+        <span class="section-tag"><i class="fas fa-tools"></i> Learn &amp; Create</span>
+        <h1>Workshops &amp; Registration</h1>
+        <p>Develop your craft with Zimbabwe's most talented artists and facilitators. Many workshops are free. All are transformative.</p>
+      </div>
+    </header>
+
+    <!-- ============ WORKSHOPS + FORM ============ -->
+    <section class="section" aria-label="Workshops and registration">
+      <div class="container">
+        <div class="workshops-layout">
+
+          <!-- Left: Workshop Listings -->
+          <div>
+            <div class="section-header section-header-margin">
+              <span class="section-tag">Available Workshops</span>
+              <h2>Upcoming Sessions</h2>
+            </div>
+            <div id="workshopsContainer" role="list" aria-label="Available workshops"></div>
+          </div>
+
+          <!-- Right: Registration Form (sticky) -->
+          <div>
+            <div class="registration-panel" id="registrationForm-wrapper">
+
+              <!-- Success Message -->
+              <div class="success-message" id="successMessage" role="alert" aria-live="polite">
+                <i class="fas fa-check-circle workshop-success-icon" aria-hidden="true"></i>
+                <h3>Registration Confirmed!</h3>
+                <p id="successText"></p>
+              </div>
+
+              <h2><i class="fas fa-pen-nib register-icon" aria-hidden="true"></i>Register</h2>
+              <p>Fill in your details below. Spaces are limited — register early to secure your place.</p>
+
+              <form id="registrationForm" novalidate aria-label="Workshop registration form">
+
+                <!-- Full Name -->
+                <div class="form-group">
+                  <label for="fieldName" class="form-label">Full Name <span aria-hidden="true" class="required-asterisk">*</span></label>
+                  <input type="text" id="fieldName" class="form-input" 
+                         placeholder="e.g. Tendai Moyo" 
+                         autocomplete="name"
+                         aria-required="true"
+                         aria-describedby="error-fieldName">
+                  <span class="form-error" id="error-fieldName" role="alert"></span>
+                </div>
+
+                <div class="form-row">
+                  <!-- Email -->
+                  <div class="form-group">
+                    <label for="fieldEmail" class="form-label">Email <span aria-hidden="true" class="required-asterisk">*</span></label>
+                    <input type="email" id="fieldEmail" class="form-input" 
+                           placeholder="you@example.com" 
+                           autocomplete="email"
+                           aria-required="true"
+                           aria-describedby="error-fieldEmail">
+                    <span class="form-error" id="error-fieldEmail" role="alert"></span>
+                  </div>
+
+                  <!-- Phone (optional) -->
+                  <div class="form-group">
+                    <label for="fieldPhone" class="form-label">Phone <span class="optional-text">(optional)</span></label>
+                    <input type="tel" id="fieldPhone" class="form-input" 
+                           placeholder="+263 77 123 4567"
+                           autocomplete="tel"
+                           aria-describedby="error-fieldPhone">
+                    <span class="form-error" id="error-fieldPhone" role="alert"></span>
+                  </div>
+                </div>
+
+                <!-- Date of Birth -->
+                <div class="form-group">
+                  <label for="fieldDob" class="form-label">Date of Birth <span aria-hidden="true" class="required-asterisk">*</span></label>
+                  <input type="date" id="fieldDob" class="form-input" 
+                         aria-required="true"
+                         aria-describedby="error-fieldDob">
+                  <span class="form-error" id="error-fieldDob" role="alert"></span>
+                </div>
+
+                <!-- Workshop Selection (dynamically populated) -->
+                <div class="form-group">
+                  <label for="fieldWorkshop" class="form-label">Select Workshop <span aria-hidden="true" class="required-asterisk">*</span></label>
+                  <select id="fieldWorkshop" class="form-select" 
+                          aria-required="true"
+                          aria-describedby="error-fieldWorkshop">
+                    <option value="">-- Select a workshop --</option>
+                  </select>
+                  <span class="form-error" id="error-fieldWorkshop" role="alert"></span>
+                </div>
+
+                <!-- Number of Participants -->
+                <div class="form-group">
+                  <label for="fieldParticipants" class="form-label">Number of Participants <span aria-hidden="true" class="required-asterisk">*</span></label>
+                  <select id="fieldParticipants" class="form-select" 
+                          aria-required="true"
+                          aria-describedby="error-fieldParticipants">
+                    <option value="">-- Select --</option>
+                    <option value="1">1 person</option>
+                    <option value="2">2 people</option>
+                    <option value="3">3 people</option>
+                    <option value="4">4 people</option>
+                    <option value="5">5 people</option>
+                  </select>
+                  <span class="form-error" id="error-fieldParticipants" role="alert"></span>
+                </div>
+
+                <!-- Terms & Conditions -->
+                <div class="form-group">
+                  <div class="form-checkbox-group">
+                    <input type="checkbox" id="fieldTerms" class="form-checkbox" aria-describedby="error-fieldTerms">
+                    <label for="fieldTerms" class="form-checkbox-label">
+                      I agree to the ZimArts <a href="#" class="terms-link">Terms and Conditions</a> and consent to my data being used to process this registration.
+                    </label>
+                  </div>
+                  <span class="form-error" id="error-fieldTerms" role="alert"></span>
+                </div>
+
+                <button type="submit" class="btn btn-primary workshop-submit-btn">
+                  <i class="fas fa-check-circle" aria-hidden="true"></i> Confirm Registration
+                </button>
+
+              </form>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>ZimArts<br>Cultural Hub</h3>
+          <p>A non-profit arts organisation based in Harare, Zimbabwe. Celebrating creativity since 2012.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="events.html">Events</a>
+          <a href="artists.html">Artists</a>
+          <a href="workshops.html">Workshops</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Organisation</h4>
+          <a href="about.html">About Us</a>
+          <a href="about.html#team">Our Team</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@zimarts.org"><i class="fas fa-envelope"></i> hello@zimarts.org</a>
+          <a href="tel:+2634220000"><i class="fas fa-phone"></i> +263 4 220 000</a>
+          <a href="#"><i class="fas fa-map-marker-alt"></i> 12 Josiah Tongogara Ave, Harare</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ZimArts Cultural Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/workshops.js"></script>
+</body>
+</html>

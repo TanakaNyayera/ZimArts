@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Artist Profiles — ZimArts Cultural Hub</title>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+
+  <!-- ============ NAVIGATION ============ -->
+  <nav class="navbar" role="navigation" aria-label="Main navigation">
+    <a href="index.html" class="nav-logo">
+      <div class="nav-logo-mark" aria-hidden="true"><span>Z</span></div>
+      <span class="nav-logo-text">ZimArts</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="events.html">Events</a></li>
+      <li><a href="artists.html" class="active" aria-current="page">Artists</a></li>
+      <li><a href="workshops.html">Workshops</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html">About</a></li>
+    </ul>
+    <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation menu" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <main>
+
+    <!-- ============ PAGE HERO ============ -->
+    <header class="page-hero">
+      <div class="page-hero-content container">
+        <span class="section-tag"><i class="fas fa-users"></i> Our Community</span>
+        <h1>Artist Profiles</h1>
+        <p>Meet the extraordinary artists who call ZimArts home — across visual art, music, film, literature and digital arts.</p>
+      </div>
+    </header>
+
+    <!-- ============ ARTISTS SECTION ============ -->
+    <section class="section" aria-label="Artist profiles">
+      <div class="container">
+
+        <!-- Search & Filter Bar -->
+        <div class="artists-filter-row">
+          <div class="artists-search-container">
+            <label for="artistSearch" class="sr-only">Search artists by name or discipline</label>
+            <input 
+              type="search" 
+              id="artistSearch" 
+              class="search-input artists-search-input" 
+              placeholder="&#xf002;  Search by name or discipline..."
+              aria-label="Search artists"
+            >
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter by discipline">
+            <button class="filter-btn discipline-btn active" data-discipline="All">All</button>
+            <button class="filter-btn discipline-btn" data-discipline="Visual Art">
+              <i class="fas fa-palette" aria-hidden="true"></i> Visual Art
+            </button>
+            <button class="filter-btn discipline-btn" data-discipline="Music">
+              <i class="fas fa-music" aria-hidden="true"></i> Music
+            </button>
+            <button class="filter-btn discipline-btn" data-discipline="Film">
+              <i class="fas fa-film" aria-hidden="true"></i> Film
+            </button>
+            <button class="filter-btn discipline-btn" data-discipline="Literature">
+              <i class="fas fa-book" aria-hidden="true"></i> Literature
+            </button>
+            <button class="filter-btn discipline-btn" data-discipline="Digital Arts">
+              <i class="fas fa-laptop-code" aria-hidden="true"></i> Digital Arts
+            </button>
+          </div>
+        </div>
+
+        <!-- Artists Grid (rendered by artists.js) -->
+        <div class="grid-3" id="artistsGrid" role="list" aria-label="Artist profiles"></div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ============ ARTIST MODAL ============ -->
+  <div class="modal-overlay" id="artistModal" role="dialog" aria-modal="true" aria-label="Artist profile detail">
+    <div class="modal">
+      <button class="modal-close" id="artistModalClose" aria-label="Close artist profile">
+        <i class="fas fa-times" aria-hidden="true"></i>
+      </button>
+      <img class="modal-img" src="" alt="" loading="lazy">
+      <div class="modal-body"></div>
+    </div>
+  </div>
+
+  <!-- ============ FOOTER ============ -->
+  <footer role="contentinfo">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h3>ZimArts<br>Cultural Hub</h3>
+          <p>A non-profit arts organisation based in Harare, Zimbabwe. Celebrating creativity since 2012.</p>
+          <div class="footer-social" aria-label="Social media links">
+            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Explore</h4>
+          <a href="events.html">Events</a>
+          <a href="artists.html">Artists</a>
+          <a href="workshops.html">Workshops</a>
+          <a href="gallery.html">Gallery</a>
+        </div>
+        <div class="footer-col">
+          <h4>Organisation</h4>
+          <a href="about.html">About Us</a>
+          <a href="about.html#team">Our Team</a>
+          <a href="about.html#contact">Contact</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="mailto:hello@zimarts.org"><i class="fas fa-envelope"></i> hello@zimarts.org</a>
+          <a href="tel:+2634220000"><i class="fas fa-phone"></i> +263 4 220 000</a>
+          <a href="#"><i class="fas fa-map-marker-alt"></i> 12 Josiah Tongogara Ave, Harare</a>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 ZimArts Cultural Hub. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/main.js"></script>
+  <script src="js/artists.js"></script>
+</body>
+</html>
